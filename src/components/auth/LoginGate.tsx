@@ -157,19 +157,19 @@ export const LoginGate: React.FC<LoginGateProps> = ({
 
       <div className="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
         {/* Institutional Header Banner */}
-        <div className="bg-slate-900 text-white p-6 text-center space-y-2 relative overflow-hidden">
+        <div className="bg-slate-900 text-white p-5 sm:p-6 text-center space-y-2 relative overflow-hidden">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-cyan-700 text-white font-bold shadow-md mb-1">
             <Building2 className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight">
+          <h1 className="text-lg sm:text-xl font-bold tracking-tight">
             MediCore Sanatorio Metropolitano
           </h1>
           <p className="text-xs text-slate-300 font-medium">
             Portal Clínico y Hospitalario · Acceso Restringido
           </p>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-800/80 rounded-full text-[10px] text-cyan-300 font-mono tracking-wide mt-1">
-            <Lock className="w-3 h-3 text-cyan-400" />
-            <span>SISTEMA CERRADO: SÓLO USUARIOS AUTORIZADOS</span>
+          <div className="inline-flex items-center gap-1.5 text-[11px] text-cyan-300 font-mono tracking-wide pt-1">
+            <Lock className="w-3 h-3 text-cyan-400 shrink-0" />
+            <span>Sistema Cerrado · Usuarios Autorizados</span>
           </div>
         </div>
 
@@ -203,7 +203,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
         </div>
 
         {/* Content Box */}
-        <div className="p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4">
           {/* Error Banner */}
           {errorMessage && (
             <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2.5 text-xs text-rose-900">
@@ -337,7 +337,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-medium text-slate-700 mb-1">DNI / Documento *</label>
                   <input
@@ -346,7 +346,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                     placeholder="Sin puntos"
                     value={regForm.dni}
                     onChange={e => setRegForm(prev => ({ ...prev, dni: e.target.value }))}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-slate-900 font-mono"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-900 font-mono"
                   />
                 </div>
                 <div>
@@ -357,7 +357,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                     placeholder="+54 11 ..."
                     value={regForm.phone}
                     onChange={e => setRegForm(prev => ({ ...prev, phone: e.target.value }))}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-900"
                   />
                 </div>
               </div>
@@ -371,11 +371,11 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                   placeholder="nombre@correo.com"
                   value={regForm.email}
                   onChange={e => setRegForm(prev => ({ ...prev, email: e.target.value }))}
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-slate-900"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-900"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-medium text-slate-700 mb-1">Contraseña *</label>
                   <div className="relative">
@@ -387,15 +387,15 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                       placeholder="Mín. 6 caracteres"
                       value={regForm.password}
                       onChange={e => setRegForm(prev => ({ ...prev, password: e.target.value }))}
-                      className="w-full pl-3 pr-8 py-1.5 border border-slate-300 rounded-lg text-slate-900"
+                      className="w-full pl-3 pr-9 py-2 border border-slate-300 rounded-lg text-slate-900"
                     />
                     <button
                       type="button"
                       onClick={() => setShowRegPassword(prev => !prev)}
                       aria-label={showRegPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer p-1"
                     >
-                      {showRegPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                      {showRegPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
                 </div>
@@ -409,7 +409,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                     placeholder="Repita la clave"
                     value={regForm.confirmPassword}
                     onChange={e => setRegForm(prev => ({ ...prev, confirmPassword: e.target.value }))}
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-slate-900"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-900"
                   />
                 </div>
               </div>

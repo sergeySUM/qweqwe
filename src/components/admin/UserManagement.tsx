@@ -462,7 +462,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({ onNavigateToRigh
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-medium text-slate-700 mb-1">Nombre Completo *</label>
                   <input
@@ -485,7 +485,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({ onNavigateToRigh
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-medium text-slate-700 mb-1">DNI / Documento *</label>
                   <input
@@ -531,7 +531,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({ onNavigateToRigh
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-medium text-slate-700 mb-1">Rol en el Sistema *</label>
                   <select
@@ -562,7 +562,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({ onNavigateToRigh
               {formData.role === 'MEDICO' && (
                 <div className="p-3 bg-cyan-50/60 rounded-lg border border-cyan-200 space-y-3">
                   <span className="font-semibold text-cyan-900 block">Atributos del Profesional Médico:</span>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                       <label className="block font-medium text-slate-700 mb-1">Especialidad</label>
                       <select
@@ -592,7 +592,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({ onNavigateToRigh
               {formData.role === 'PACIENTE' && (
                 <div className="p-3 bg-emerald-50/60 rounded-lg border border-emerald-200 space-y-3">
                   <span className="font-semibold text-emerald-900 block">Datos de Cobertura y Facturación:</span>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                       <label className="block font-medium text-slate-700 mb-1">Obra Social / Prepaga</label>
                       <input

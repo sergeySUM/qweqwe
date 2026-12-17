@@ -39,6 +39,7 @@ export default function App() {
     typeof window !== 'undefined' && window.location.hash === '#registro' ? 'register' : 'landing'
   );
   const [selectedServiceAd, setSelectedServiceAd] = useState<SelectedServiceAd | null>(null);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   // Subscribe to storage changes (local mutations and real-time cross-browser SSE sync)
   useEffect(() => {
@@ -172,23 +173,27 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans overflow-x-clip">
       {/* Top Bar Contract (3 zones) */}
       <Navbar
         currentUser={currentUser}
         onSelectRole={handleSelectRole}
+        mobileMenuOpen={mobileSidebarOpen}
+        onToggleMobileMenu={() => setMobileSidebarOpen(prev => !prev)}
       />
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex flex-col lg:flex-row min-w-0">
         {/* Role-specific Sidebar */}
         <Sidebar
           currentUser={currentUser}
           activeTab={activeTab}
           onSelectTab={setActiveTab}
+          mobileOpen={mobileSidebarOpen}
+          onCloseMobile={() => setMobileSidebarOpen(false)}
         />
 
         {/* Main Content Workspace Viewport */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 min-w-0 overflow-y-auto p-3 sm:p-6 lg:p-8">
           <div className="max-w-7xl mx-auto">
             {/* PACIENTE VIEWS */}
             {currentUser.role === 'PACIENTE' && (

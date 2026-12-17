@@ -186,13 +186,13 @@ export const PrescriptionsOrders: React.FC<PrescriptionsOrdersProps> = ({
       </div>
 
       {/* Patient Picker & Mode Toggle */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4 text-xs">
-        <div className="flex items-center gap-2 min-w-[280px]">
-          <label className="font-semibold text-slate-700">Paciente:</label>
+      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-4 text-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:flex-1 sm:min-w-[240px]">
+          <label className="font-semibold text-slate-700 shrink-0">Paciente:</label>
           <select
             value={selectedPatientId}
             onChange={e => setSelectedPatientId(e.target.value)}
-            className="flex-1 px-3 py-2 border border-slate-300 rounded-lg font-bold text-slate-900 bg-white"
+            className="w-full sm:flex-1 px-3 py-2 border border-slate-300 rounded-lg font-bold text-slate-900 bg-white"
           >
             {patients.map(p => (
               <option key={p.id} value={p.id}>

@@ -165,8 +165,8 @@ export const EvolutionForm: React.FC<EvolutionFormProps> = ({
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Patient Selection Card */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="flex-1 min-w-[240px]">
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-4 text-xs">
+          <div className="w-full sm:flex-1 sm:min-w-[220px]">
             <label className="block font-semibold text-slate-700 mb-1">Paciente en Consulta *</label>
             <select
               value={selectedPatientId}
@@ -181,7 +181,7 @@ export const EvolutionForm: React.FC<EvolutionFormProps> = ({
             </select>
           </div>
 
-          <div className="flex-1 min-w-[200px]">
+          <div className="w-full sm:flex-1 sm:min-w-[200px]">
             <label className="block font-semibold text-slate-700 mb-1">Turno Asociado (Opcional)</label>
             <select
               value={selectedAppointmentId}

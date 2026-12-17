@@ -197,7 +197,7 @@ export const PatientAdmission: React.FC<PatientAdmissionProps> = ({ currentUser:
             ) : (
               /* New patient form */
               <form onSubmit={handleRegisterPatient} className="space-y-3 text-xs pt-1">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block font-medium text-slate-700 mb-1">Nombre Completo *</label>
                     <input
@@ -220,7 +220,7 @@ export const PatientAdmission: React.FC<PatientAdmissionProps> = ({ currentUser:
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block font-medium text-slate-700 mb-1">Teléfono Móvil *</label>
                     <input
@@ -242,7 +242,7 @@ export const PatientAdmission: React.FC<PatientAdmissionProps> = ({ currentUser:
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block font-medium text-slate-700 mb-1">Obra Social / Prepaga</label>
                     <select

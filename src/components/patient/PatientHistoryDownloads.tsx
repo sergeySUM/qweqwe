@@ -281,7 +281,7 @@ export const PatientHistoryDownloads: React.FC<PatientHistoryDownloadsProps> = (
                       <span className="font-semibold text-slate-900">Motivo: </span>
                       {evo.chiefComplaint}
                     </div>
-                    <div className="bg-slate-50 p-2.5 rounded border border-slate-200 text-[11px] grid grid-cols-4 gap-2">
+                    <div className="bg-slate-50 p-2.5 rounded border border-slate-200 text-[11px] grid grid-cols-2 sm:grid-cols-4 gap-2">
                       <span>PA: <b>{evo.vitalSigns.bloodPressureSys}/{evo.vitalSigns.bloodPressureDia}</b></span>
                       <span>FC: <b>{evo.vitalSigns.heartRate} lpm</b></span>
                       <span>SpO2: <b>{evo.vitalSigns.oxygenSaturation}%</b></span>

@@ -230,7 +230,7 @@ export const MedicalLandingPage: React.FC<MedicalLandingPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans overflow-x-clip">
       {/* Top Bar Contract: 3 zones, gap-8, single-line controls */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
@@ -362,7 +362,7 @@ export const MedicalLandingPage: React.FC<MedicalLandingPageProps> = ({
                   <div className="text-xs text-cyan-200 font-medium">
                     Campaña Destacada · Cardiología Preventiva · Requiere registro
                   </div>
-                  <div className="flex items-end justify-between gap-4">
+                  <div className="flex flex-wrap items-end justify-between gap-3">
                     <p className="text-base sm:text-lg font-semibold leading-snug max-w-md">
                       Chequeo Cardiovascular Completo + Ecodoppler en 48 h
                     </p>
@@ -414,7 +414,7 @@ export const MedicalLandingPage: React.FC<MedicalLandingPageProps> = ({
 
               {/* Interactive Category Filter Control */}
               <div
-                className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200 self-start md:self-auto"
+                className="inline-flex max-w-full overflow-x-auto items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200 self-start md:self-auto"
                 role="tablist"
                 aria-label="Filtrar anuncios por categoría médica"
               >
@@ -565,7 +565,7 @@ export const MedicalLandingPage: React.FC<MedicalLandingPageProps> = ({
                   <div className="text-xs text-cyan-200 font-medium">
                     Sede Central · Av. Libertador 4890 · Admisión digitalizada
                   </div>
-                  <div className="flex items-end justify-between gap-4">
+                  <div className="flex flex-wrap items-end justify-between gap-3">
                     <p className="text-base sm:text-lg font-semibold leading-snug max-w-md">
                       Recepción amplia con check-in prioritario para pacientes con turno registrado online
                     </p>

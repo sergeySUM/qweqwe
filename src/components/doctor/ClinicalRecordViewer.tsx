@@ -208,7 +208,7 @@ export const ClinicalRecordViewer: React.FC<ClinicalRecordViewerProps> = ({
             {/* Add Allergy Inline Form */}
             {isAddingAllergy && (
               <form onSubmit={handleAddAllergy} className="bg-white p-4 rounded-lg border border-rose-200 space-y-3 text-xs mt-2">
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label className="block font-medium text-slate-700 mb-1">Sustancia / Fármaco *</label>
                     <input
@@ -329,7 +329,7 @@ export const ClinicalRecordViewer: React.FC<ClinicalRecordViewerProps> = ({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-2 p-2 bg-white rounded border border-slate-200 text-[11px] text-slate-700">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2 bg-white rounded border border-slate-200 text-[11px] text-slate-700">
                       <span>PA: <b>{evo.vitalSigns.bloodPressureSys}/{evo.vitalSigns.bloodPressureDia} mmHg</b></span>
                       <span>FC: <b>{evo.vitalSigns.heartRate} lpm</b></span>
                       <span>SpO2: <b>{evo.vitalSigns.oxygenSaturation}%</b></span>

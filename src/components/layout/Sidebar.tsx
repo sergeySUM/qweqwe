@@ -15,13 +15,16 @@ import {
   Sliders,
   Users2,
   KeyRound,
-  Smartphone
+  Smartphone,
+  X
 } from 'lucide-react';
 
 interface SidebarProps {
   currentUser: User;
   activeTab: string;
   onSelectTab: (tabId: string) => void;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
 }
 
 interface NavItem {
@@ -30,7 +33,13 @@ interface NavItem {
   icon: React.ReactNode;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentUser, activeTab, onSelectTab }) => {
+export const Sidebar: React.FC<SidebarProps> = ({
+  currentUser,
+  activeTab,
+  onSelectTab,
+  mobileOpen = false,
+  onCloseMobile
+}) => {
   const getNavItems = (role: UserRole): NavItem[] => {
     switch (role) {
       case 'PACIENTE':
@@ -67,30 +76,46 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentUser, activeTab, onSele
 
   const navItems = getNavItems(currentUser.role);
 
-  return (
-    <aside className="w-64 bg-slate-900 text-slate-200 border-r border-slate-800 flex flex-col shrink-0 min-h-[calc(100vh-4rem)]">
-      {/* Role banner */}
-      <div className="p-4 border-b border-slate-800">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          Panel de Trabajo
+  const handleMobileSelect = (tabId: string) => {
+    onSelectTab(tabId);
+    onCloseMobile?.();
+  };
+
+  const renderNavBody = (onItemSelect: (id: string) => void) => (
+    <>
+      <div className="p-4 border-b border-slate-800 flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Panel de Trabajo
+          </div>
+          <div className="font-medium text-slate-100 mt-1 text-sm truncate">
+            {currentUser.name}
+          </div>
+          <div className="text-xs text-cyan-400 font-mono mt-0.5 truncate">
+            {currentUser.specialtyName || currentUser.role}
+          </div>
         </div>
-        <div className="font-medium text-slate-100 mt-1 flex items-center justify-between text-sm">
-          <span className="truncate">{currentUser.name}</span>
-        </div>
-        <div className="text-xs text-cyan-400 font-mono mt-0.5">
-          {currentUser.specialtyName || currentUser.role}
-        </div>
+        {onCloseMobile && (
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Cerrar menú lateral"
+            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
-      {/* Navigation list */}
-      <nav className="p-3 space-y-1 flex-1">
+      <nav className="p-3 space-y-1 flex-1 overflow-y-auto">
         {navItems.map(item => {
           const isActive = activeTab === item.id;
           return (
             <button
               key={item.id}
-              onClick={() => onSelectTab(item.id)}
-              className={`w-full flex items-center px-3 py-2.5 rounded-lg text-xs font-medium transition-colors cursor-pointer text-left ${
+              type="button"
+              onClick={() => onItemSelect(item.id)}
+              className={`w-full flex items-center px-3 min-h-[42px] rounded-lg text-xs font-medium transition-colors cursor-pointer text-left ${
                 isActive
                   ? 'bg-cyan-700 text-white font-semibold shadow-xs'
                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
@@ -107,7 +132,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentUser, activeTab, onSele
         })}
       </nav>
 
-      {/* Footer institutional summary */}
       <div className="p-4 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
         <div className="flex justify-between">
           <span>Servidor HCE</span>
@@ -121,6 +145,50 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentUser, activeTab, onSele
           Sanatorio MediCore © 2026
         </div>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Mobile Quick-Switch Strip (Android / Small Screens) */}
+      <div className="lg:hidden bg-white border-b border-slate-200 px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+        {navItems.map(item => {
+          const isActive = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onSelectTab(item.id)}
+              className={`inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                isActive
+                  ? 'bg-cyan-800 text-white font-semibold'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              {item.icon}
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Desktop Fixed Sidebar */}
+      <aside className="hidden lg:flex w-64 bg-slate-900 text-slate-200 border-r border-slate-800 flex-col shrink-0 min-h-[calc(100vh-4rem)]">
+        {renderNavBody(onSelectTab)}
+      </aside>
+
+      {/* Mobile Slide-Over Navigation Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Menú lateral">
+          <div
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+            onClick={onCloseMobile}
+          />
+          <aside className="relative z-10 w-72 max-w-[85vw] bg-slate-900 text-slate-200 border-r border-slate-800 flex flex-col h-full shadow-2xl">
+            {renderNavBody(handleMobileSelect)}
+          </aside>
+        </div>
+      )}
+    </>
   );
 };

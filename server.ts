@@ -524,6 +524,12 @@ function broadcastStateChange(updatedKeys: string[]) {
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
   app.use(express.json({ limit: '10mb' }));
 
   // Digital Asset Links for Android Trusted Web Activity (TWA) verification via PWABuilder
@@ -774,11 +780,18 @@ async function startServer() {
 
   if (isProduction) {
     const distPath = path.join(process.cwd(), 'dist');
+    app.get('/manifest.json', (_req: Request, res: Response) => {
+      res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      res.sendFile(path.join(distPath, 'manifest.webmanifest'));
+    });
     app.use(express.static(distPath));
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   } else {
+    app.get('/manifest.json', (_req: Request, res: Response) => {
+      res.redirect(307, '/manifest.webmanifest');
+    });
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },

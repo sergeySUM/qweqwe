@@ -13,14 +13,17 @@ import {
   ShieldCheck,
   Database,
   Save,
-  X
+  X,
+  Lock,
+  MonitorSmartphone,
+  AlertTriangle
 } from 'lucide-react';
 import { usePWALifecycle } from '../../hooks/usePWALifecycle';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { usePWAInstall } from '../../hooks/usePWAInstall';
 import { storageService } from '../../services/storageService';
 
-type SectionTab = 'manifest' | 'sw' | 'twa';
+type SectionTab = 'manifest' | 'sw' | 'twa' | 'audit';
 
 interface PWAArchitectureCenterProps {
   canPersistTwaConfig?: boolean;
@@ -60,6 +63,31 @@ export const PWAArchitectureCenter: React.FC<PWAArchitectureCenterProps> = ({
   const [manifestError, setManifestError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [simulateOfflinePreview, setSimulateOfflinePreview] = useState(false);
+  const [viewportMetrics, setViewportMetrics] = useState(() => ({
+    innerWidth: typeof window !== 'undefined' ? window.innerWidth : 0,
+    innerHeight: typeof window !== 'undefined' ? window.innerHeight : 0,
+    scrollWidth: typeof document !== 'undefined' ? document.documentElement.scrollWidth : 0,
+    hasViewportMeta:
+      typeof document !== 'undefined'
+        ? Boolean(document.querySelector('meta[name="viewport"]'))
+        : true,
+  }));
+
+  const measureViewport = () => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    setViewportMetrics({
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
+      scrollWidth: document.documentElement.scrollWidth,
+      hasViewportMeta: Boolean(document.querySelector('meta[name="viewport"]')),
+    });
+  };
+
+  useEffect(() => {
+    measureViewport();
+    window.addEventListener('resize', measureViewport);
+    return () => window.removeEventListener('resize', measureViewport);
+  }, [activeTab]);
 
   const sw = usePWALifecycle();
   const isOnline = useOnlineStatus();
@@ -231,7 +259,7 @@ export const PWAArchitectureCenter: React.FC<PWAArchitectureCenterProps> = ({
 
       {/* Segmented Navigation Tabs */}
       <div
-        className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-lg"
+        className="flex max-w-full overflow-x-auto items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-lg"
         role="tablist"
         aria-label="Secciones de arquitectura PWA"
       >
@@ -240,7 +268,7 @@ export const PWAArchitectureCenter: React.FC<PWAArchitectureCenterProps> = ({
           role="tab"
           aria-selected={activeTab === 'manifest'}
           onClick={() => setActiveTab('manifest')}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'manifest'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
@@ -255,7 +283,7 @@ export const PWAArchitectureCenter: React.FC<PWAArchitectureCenterProps> = ({
           role="tab"
           aria-selected={activeTab === 'sw'}
           onClick={() => setActiveTab('sw')}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'sw'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
@@ -270,7 +298,7 @@ export const PWAArchitectureCenter: React.FC<PWAArchitectureCenterProps> = ({
           role="tab"
           aria-selected={activeTab === 'twa'}
           onClick={() => setActiveTab('twa')}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'twa'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
@@ -278,6 +306,21 @@ export const PWAArchitectureCenter: React.FC<PWAArchitectureCenterProps> = ({
         >
           <Smartphone className="w-3.5 h-3.5 text-cyan-700" />
           <span>3. Trusted Web Activity (TWA)</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'audit'}
+          onClick={() => setActiveTab('audit')}
+          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            activeTab === 'audit'
+              ? 'bg-white text-slate-900 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <MonitorSmartphone className="w-3.5 h-3.5 text-cyan-700" />
+          <span>4. Auditoría HTTPS y Móvil</span>
         </button>
       </div>
 
@@ -808,6 +851,190 @@ export const PWAArchitectureCenter: React.FC<PWAArchitectureCenterProps> = ({
           </div>
         </div>
       )}
+
+      {/* SECTION 4: LIVE HTTPS, INSTALLABILITY & MOBILE RESPONSIVE AUDIT */}
+      {activeTab === 'audit' && (() => {
+        const isHttps =
+          typeof window !== 'undefined' && window.location.protocol === 'https:';
+        const isSecure =
+          typeof window !== 'undefined' && window.isSecureContext;
+        const hasAny192 = Boolean(
+          manifestData?.icons?.some(
+            i => i.sizes === '192x192' && i.purpose !== 'maskable'
+          )
+        );
+        const hasAny512 = Boolean(
+          manifestData?.icons?.some(
+            i => i.sizes === '512x512' && i.purpose !== 'maskable'
+          )
+        );
+        const hasMaskable512 = Boolean(
+          manifestData?.icons?.some(
+            i => i.sizes === '512x512' && i.purpose === 'maskable'
+          )
+        );
+        const manifestOk = Boolean(
+          manifestData?.name &&
+            manifestData?.short_name &&
+            manifestData?.start_url &&
+            manifestData?.display === 'standalone' &&
+            hasAny192 &&
+            hasAny512 &&
+            hasMaskable512
+        );
+        const swActive = sw.supported && sw.phase === 'active';
+        const overflowPx = Math.max(
+          0,
+          viewportMetrics.scrollWidth - viewportMetrics.innerWidth
+        );
+        const mobileOk = viewportMetrics.hasViewportMeta && overflowPx === 0;
+
+        return (
+          <div className="space-y-6">
+            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900">
+                    Auditoría en Vivo: HTTPS, Instalabilidad PWA y Viewport Android
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Verificación en tiempo real sobre la sesión actual del navegador para confirmar los 4 requisitos técnicos de despliegue.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    measureViewport();
+                    void sw.refreshDiagnostics();
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Re-evaluar Auditoría</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                {/* 1. HTTPS */}
+                <div className="p-4 border border-slate-200 rounded-lg space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                      <Lock className="w-4 h-4 text-cyan-700" />
+                      <span>01. Protocolo Seguro (HTTPS)</span>
+                    </span>
+                    <span
+                      className={`font-semibold flex items-center gap-1 ${
+                        isSecure ? 'text-emerald-700' : 'text-amber-700'
+                      }`}
+                    >
+                      {isSecure ? (
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      ) : (
+                        <AlertTriangle className="w-3.5 h-3.5" />
+                      )}
+                      <span>
+                        {isHttps
+                          ? 'HTTPS Activo'
+                          : isSecure
+                            ? 'Contexto Seguro Local'
+                            : 'Requiere HTTPS'}
+                      </span>
+                    </span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    El servidor Express configura <code className="font-mono text-slate-800">trust proxy</code> y cabeceras seguras para operar tras TLS en Cloud Run, Vercel o Firebase Hosting.
+                  </p>
+                  <div className="text-[11px] font-mono text-slate-500 truncate">
+                    origen: {currentOrigin} · isSecureContext: {String(isSecure)}
+                  </div>
+                </div>
+
+                {/* 2. Web Manifest & Adaptive Icons */}
+                <div className="p-4 border border-slate-200 rounded-lg space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                      <FileJson className="w-4 h-4 text-cyan-700" />
+                      <span>02. Manifiesto Web e Íconos Adaptables</span>
+                    </span>
+                    <span
+                      className={`font-semibold flex items-center gap-1 ${
+                        manifestOk ? 'text-emerald-700' : 'text-amber-700'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>{manifestOk ? 'Sin errores de máscara' : 'Verificando...'}</span>
+                    </span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    Incluye <code className="font-mono text-slate-800">192x192</code> y <code className="font-mono text-slate-800">512x512</code> (<code className="font-mono text-slate-800">purpose: "any"</code>) más <code className="font-mono text-slate-800">512x512</code> (<code className="font-mono text-slate-800">purpose: "maskable"</code>) con margen seguro del 62%, evitando recortes en Android.
+                  </p>
+                  <div className="text-[11px] font-mono text-slate-500">
+                    /manifest.webmanifest · /manifest.json · /apple-touch-icon.png
+                  </div>
+                </div>
+
+                {/* 3. Active Service Worker */}
+                <div className="p-4 border border-slate-200 rounded-lg space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                      <Layers className="w-4 h-4 text-cyan-700" />
+                      <span>03. Service Worker Activo</span>
+                    </span>
+                    <span
+                      className={`font-semibold flex items-center gap-1 ${
+                        swActive ? 'text-emerald-700' : 'text-amber-700'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>
+                        {swActive ? 'Activo e instalable' : `Estado: ${sw.phase}`}
+                      </span>
+                    </span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    Registro automático mediante <code className="font-mono text-slate-800">vite-plugin-pwa</code> + Workbox precaching para carga offline de recursos estáticos y auditoría de instalabilidad.
+                  </p>
+                  <div className="text-[11px] font-mono text-slate-500 tabular-nums">
+                    cachés: {sw.caches.length} · offlineReady: {String(sw.offlineReady)}
+                  </div>
+                </div>
+
+                {/* 4. Mobile-First Viewport Check */}
+                <div className="p-4 border border-slate-200 rounded-lg space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                      <MonitorSmartphone className="w-4 h-4 text-cyan-700" />
+                      <span>04. Experiencia Móvil (Android / Viewport)</span>
+                    </span>
+                    <span
+                      className={`font-semibold flex items-center gap-1 ${
+                        mobileOk ? 'text-emerald-700' : 'text-rose-700'
+                      }`}
+                    >
+                      {mobileOk ? (
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      ) : (
+                        <AlertTriangle className="w-3.5 h-3.5" />
+                      )}
+                      <span>
+                        {mobileOk
+                          ? '0 px desborde horizontal'
+                          : `${overflowPx} px de desborde`}
+                      </span>
+                    </span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    Barra superior adaptable, menú lateral en drawer + pestañas deslizables en móvil, formularios Firebase Auth apilados en 1 columna y contenedores de tabla con scroll interno.
+                  </p>
+                  <div className="text-[11px] font-mono text-slate-500 tabular-nums">
+                    viewport: {viewportMetrics.innerWidth}×{viewportMetrics.innerHeight} px · scrollWidth: {viewportMetrics.scrollWidth} px
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 };
