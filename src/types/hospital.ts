@@ -245,4 +245,8 @@ export interface ClinicSettings {
     copayPercentage: number;
     active: boolean;
   }[];
+  twaConfig?: {
+    packageName: string;
+    sha256Fingerprints: string[];
+  };
 }

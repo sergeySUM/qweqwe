@@ -14,7 +14,8 @@ import {
   ShieldAlert,
   Sliders,
   Users2,
-  KeyRound
+  KeyRound,
+  Smartphone
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -56,7 +57,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentUser, activeTab, onSele
           { id: 'rf11', label: 'ABM de Usuarios y Cuentas', icon: <Users2 className="w-4 h-4" /> },
           { id: 'rf11_rights', label: 'Matriz de Derechos y Permisos', icon: <KeyRound className="w-4 h-4" /> },
           { id: 'rf12', label: 'Auditoría de Accesos (Logs)', icon: <ShieldAlert className="w-4 h-4" /> },
-          { id: 'rf13', label: 'Configuración y Tarifas', icon: <Sliders className="w-4 h-4" /> }
+          { id: 'rf13', label: 'Configuración y Tarifas', icon: <Sliders className="w-4 h-4" /> },
+          { id: 'rf14', label: 'Arquitectura PWA y TWA', icon: <Smartphone className="w-4 h-4" /> }
         ];
       default:
         return [];

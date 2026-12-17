@@ -1,10 +1,8 @@
 import {createRoot} from 'react-dom/client';
-import {registerSW} from 'virtual:pwa-register';
+import {pwaLifecycle} from './services/pwaLifecycle';
 import App from './App.tsx';
 import './index.css';
 
-registerSW({
-  immediate: true,
-});
+pwaLifecycle.init();
 
 createRoot(document.getElementById('root')!).render(<App />);

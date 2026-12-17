@@ -429,7 +429,11 @@ function createInitialDbState(): HospitalDbState {
           { id: 'ins-3', name: 'Galeno (Azul/Blanco/Oro)', copayPercentage: 20, active: true },
           { id: 'ins-4', name: 'PAMI Prestacional', copayPercentage: 0, active: true },
           { id: 'ins-5', name: 'Particular / Privado', copayPercentage: 100, active: true }
-        ]
+        ],
+        twaConfig: {
+          packageName: 'com.medicore.sanatorio.twa',
+          sha256Fingerprints: []
+        }
       }
     }
   };
@@ -521,6 +525,29 @@ function broadcastStateChange(updatedKeys: string[]) {
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '10mb' }));
+
+  // Digital Asset Links for Android Trusted Web Activity (TWA) verification via PWABuilder
+  app.get('/.well-known/assetlinks.json', (_req: Request, res: Response) => {
+    const settings = dbState.data.medicore_settings as {
+      twaConfig?: { packageName?: string; sha256Fingerprints?: string[] };
+    };
+    const packageName = settings?.twaConfig?.packageName?.trim() || 'com.medicore.sanatorio.twa';
+    const fingerprints = Array.isArray(settings?.twaConfig?.sha256Fingerprints)
+      ? settings.twaConfig.sha256Fingerprints.map(fp => fp.trim()).filter(Boolean)
+      : [];
+
+    res.setHeader('Cache-Control', 'no-store');
+    res.json([
+      {
+        relation: ['delegate_permission/common.handle_all_urls'],
+        target: {
+          namespace: 'android_app',
+          package_name: packageName,
+          sha256_cert_fingerprints: fingerprints
+        }
+      }
+    ]);
+  });
 
   // SSE stream for real-time cross-tab / incognito synchronization
   app.get('/api/hospital/stream', (req: Request, res: Response) => {

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { storageService } from '../../services/storageService';
 import { PWAInstallButton } from '../common/PWAInstallButton';
+import { PWAArchitectureCenter } from '../pwa/PWAArchitectureCenter';
 import heroFacadeImg from '../../assets/images/hero_hospital_facade_1794518120710.jpg';
 import cardiologyImg from '../../assets/images/service_cardiology_1794518121250.jpg';
 import imagingMriImg from '../../assets/images/service_imaging_mri_1794518120796.jpg';
@@ -182,6 +183,7 @@ export const MedicalLandingPage: React.FC<MedicalLandingPageProps> = ({
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<'Todos' | 'Diagnóstico' | 'Preventivo' | 'Consultorios'>('Todos');
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
+  const [showPWACenter, setShowPWACenter] = useState(false);
 
   const specialties = storageService.getSpecialties();
   const settings = storageService.getSettings();
@@ -840,6 +842,13 @@ export const MedicalLandingPage: React.FC<MedicalLandingPageProps> = ({
             <a href="#coberturas" className="hover:text-slate-900 transition-colors">Coberturas</a>
             <button
               type="button"
+              onClick={() => setShowPWACenter(true)}
+              className="hover:text-slate-900 transition-colors cursor-pointer"
+            >
+              Arquitectura PWA y TWA
+            </button>
+            <button
+              type="button"
               onClick={onGoToRegister}
               className="font-semibold text-cyan-800 hover:text-cyan-950 cursor-pointer"
             >
@@ -849,6 +858,22 @@ export const MedicalLandingPage: React.FC<MedicalLandingPageProps> = ({
           </div>
         </div>
       </footer>
+
+      {showPWACenter && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Arquitectura PWA, Service Workers y TWA"
+        >
+          <div className="w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-slate-50 rounded-xl border border-slate-200 shadow-2xl p-6">
+            <PWAArchitectureCenter
+              canPersistTwaConfig={false}
+              onClose={() => setShowPWACenter(false)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

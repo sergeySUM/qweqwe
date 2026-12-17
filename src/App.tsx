@@ -28,6 +28,7 @@ import { GeneralSettings } from './components/admin/GeneralSettings';
 import { LoginGate } from './components/auth/LoginGate';
 import { MedicalLandingPage, SelectedServiceAd } from './components/landing/MedicalLandingPage';
 import { OfflineIndicator } from './components/common/OfflineIndicator';
+import { PWAArchitectureCenter } from './components/pwa/PWAArchitectureCenter';
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState<User | null>(() => storageService.getActiveUser());
@@ -88,7 +89,7 @@ export default function App() {
       setActiveTab('rf04');
     } else if (currentUser.role === 'MEDICO' && !['rf07', 'rf08', 'rf09', 'rf10'].includes(activeTab)) {
       setActiveTab('rf07');
-    } else if (currentUser.role === 'ADMINISTRADOR' && !['rf11', 'rf11_rights', 'rf12', 'rf13'].includes(activeTab)) {
+    } else if (currentUser.role === 'ADMINISTRADOR' && !['rf11', 'rf11_rights', 'rf12', 'rf13', 'rf14'].includes(activeTab)) {
       setActiveTab('rf11');
     }
   }, [currentUser?.role, activeTab]);
@@ -250,6 +251,7 @@ export default function App() {
                 )}
                 {activeTab === 'rf12' && <AuditLogsViewer />}
                 {activeTab === 'rf13' && <GeneralSettings />}
+                {activeTab === 'rf14' && <PWAArchitectureCenter canPersistTwaConfig={true} />}
               </>
             )}
           </div>
