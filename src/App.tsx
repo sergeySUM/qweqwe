@@ -27,6 +27,7 @@ import { AuditLogsViewer } from './components/admin/AuditLogsViewer';
 import { GeneralSettings } from './components/admin/GeneralSettings';
 import { LoginGate } from './components/auth/LoginGate';
 import { MedicalLandingPage, SelectedServiceAd } from './components/landing/MedicalLandingPage';
+import { OfflineIndicator } from './components/common/OfflineIndicator';
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState<User | null>(() => storageService.getActiveUser());
@@ -134,32 +135,38 @@ export default function App() {
   if (!currentUser || currentUser.status !== 'ACTIVO') {
     if (unauthView === 'landing') {
       return (
-        <MedicalLandingPage
-          onSelectServiceAd={(ad) => navigateToRegister(ad)}
-          onGoToRegister={() => navigateToRegister(null)}
-          onGoToGoogleLogin={navigateToGoogleLogin}
-        />
+        <>
+          <MedicalLandingPage
+            onSelectServiceAd={(ad) => navigateToRegister(ad)}
+            onGoToRegister={() => navigateToRegister(null)}
+            onGoToGoogleLogin={navigateToGoogleLogin}
+          />
+          <OfflineIndicator />
+        </>
       );
     }
 
     return (
-      <LoginGate
-        initialTab={unauthView === 'google' ? 'login' : 'register'}
-        selectedServiceAd={selectedServiceAd}
-        onBackToLanding={navigateToLanding}
-        onLoginSuccess={(user) => {
-          setCurrentUser(user);
-          setSelectedServiceAd(null);
-          setUnauthView('landing');
-          if (typeof window !== 'undefined' && window.location.hash === '#registro') {
-            window.history.replaceState(null, '', window.location.pathname + window.location.search);
-          }
-          if (user.role === 'PACIENTE') setActiveTab('rf02');
-          else if (user.role === 'RECEPCIONISTA') setActiveTab('rf04');
-          else if (user.role === 'MEDICO') setActiveTab('rf07');
-          else setActiveTab('rf11_rights');
-        }}
-      />
+      <>
+        <LoginGate
+          initialTab={unauthView === 'google' ? 'login' : 'register'}
+          selectedServiceAd={selectedServiceAd}
+          onBackToLanding={navigateToLanding}
+          onLoginSuccess={(user) => {
+            setCurrentUser(user);
+            setSelectedServiceAd(null);
+            setUnauthView('landing');
+            if (typeof window !== 'undefined' && window.location.hash === '#registro') {
+              window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            if (user.role === 'PACIENTE') setActiveTab('rf02');
+            else if (user.role === 'RECEPCIONISTA') setActiveTab('rf04');
+            else if (user.role === 'MEDICO') setActiveTab('rf07');
+            else setActiveTab('rf11_rights');
+          }}
+        />
+        <OfflineIndicator />
+      </>
     );
   }
 
@@ -248,6 +255,7 @@ export default function App() {
           </div>
         </main>
       </div>
+      <OfflineIndicator />
     </div>
   );
 }

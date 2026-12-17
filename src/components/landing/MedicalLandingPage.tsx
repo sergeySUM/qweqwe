@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { storageService } from '../../services/storageService';
+import { PWAInstallButton } from '../common/PWAInstallButton';
 import heroFacadeImg from '../../assets/images/hero_hospital_facade_1794518120710.jpg';
 import cardiologyImg from '../../assets/images/service_cardiology_1794518121250.jpg';
 import imagingMriImg from '../../assets/images/service_imaging_mri_1794518120796.jpg';
@@ -319,6 +320,8 @@ export const MedicalLandingPage: React.FC<MedicalLandingPageProps> = ({
                   >
                     Ya tengo cuenta registrada
                   </button>
+
+                  <PWAInstallButton variant="subtle" />
                 </div>
 
                 <p className="text-xs text-slate-500 flex items-center gap-1.5">
@@ -842,6 +845,7 @@ export const MedicalLandingPage: React.FC<MedicalLandingPageProps> = ({
             >
               Registrarme
             </button>
+            <PWAInstallButton variant="subtle" />
           </div>
         </div>
       </footer>

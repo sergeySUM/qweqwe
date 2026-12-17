@@ -2,6 +2,7 @@ import React from 'react';
 import { User, UserRole } from '../../types/hospital';
 import { storageService } from '../../services/storageService';
 import { authService } from '../../services/authService';
+import { PWAInstallButton } from '../common/PWAInstallButton';
 import { 
   Building2, 
   UserCheck, 
@@ -75,6 +76,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentUser }) => {
               <UserCheck className="w-3.5 h-3.5" />
               <span>{roleLabels[currentUser.role].label}</span>
             </span>
+
+            <PWAInstallButton variant="subtle" />
 
             {/* Logout button (Salida del sistema seguro) */}
             <button
